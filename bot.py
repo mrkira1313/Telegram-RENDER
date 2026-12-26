@@ -258,8 +258,7 @@ async def send_content_card(chat_id: int, cid: int):
             [InlineKeyboardButton(text=f"👍 {likes}", callback_data=f"like:{cid}"),
              InlineKeyboardButton(text=f"👎 {dislikes}", callback_data=f"dislike:{cid}"),
              InlineKeyboardButton(text="❤️ Saqlash", callback_data=f"fav:{cid}")],
-            [InlineKeyboardButton(text="📤 Ulashish", url=f"https://t.me/share/url?url={share_link}&text={nom}")]
-        ])
+            
         await bot.send_video(chat_id, eps[0][1], caption=caption, reply_markup=kb)
         return
 
