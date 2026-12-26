@@ -28,7 +28,7 @@ app = Flask(__name__)
 
 @app.route('/')
 def home():
-    return "Bot ishlayapti!"
+    return "ok!"
 
 def run():
     port = int(os.environ.get("PORT", 8080))
