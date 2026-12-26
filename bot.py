@@ -243,7 +243,6 @@ async def send_content_card(chat_id: int, cid: int):
     cid, nom, rasm, qismi, davlat, tili, yili, janri, qidiruv, ctype, likes, dislikes = item
     await db.inc_search(cid)
     me = await bot.get_me()
-    share_link = f"https://t.me/{me.username}?start={cid}"
     caption = (
         f"{type_label(ctype)}: <b>{nom}</b>\n"
         f"🆔 Kod: <code>{cid}</code>\n"
@@ -276,7 +275,6 @@ async def send_content_card(chat_id: int, cid: int):
         InlineKeyboardButton(text=f"👎 {dislikes}", callback_data=f"dislike:{cid}"),
         InlineKeyboardButton(text="❤️ Saqlash", callback_data=f"fav:{cid}")
     ])
-    rows.append([InlineKeyboardButton(text="📤 Ulashish", url=f"https://t.me/share/url?url={share_link}&text={nom}")])
     kb = InlineKeyboardMarkup(inline_keyboard=rows)
     if rasm and rasm != "none":
         await bot.send_photo(chat_id, rasm, caption=caption, reply_markup=kb)
